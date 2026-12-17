@@ -87,15 +87,14 @@ export const authService = {
     return supabaseClient.auth.onAuthStateChange(callback)
   },
 
-  // Update user profile
+  // Update user profile (upsert - creates if not exists)
   async updateProfile(updates) {
     const { data: { user } } = await supabaseClient.auth.getUser()
     if (!user) throw new Error('Not authenticated')
 
     const { data, error } = await supabaseClient
       .from('profiles')
-      .update(updates)
-      .eq('id', user.id)
+      .upsert({ ...updates, id: user.id })
       .select()
       .single()
 
