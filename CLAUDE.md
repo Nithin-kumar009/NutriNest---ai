@@ -1,0 +1,2 @@
+- Run `oxlint` to lint the frontend project.
+- Start the backend server using `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
