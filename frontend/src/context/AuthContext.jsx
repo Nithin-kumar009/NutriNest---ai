@@ -87,8 +87,9 @@ export function AuthProvider({ children }) {
     }
     const { session, user } = await authService.login(email, password)
     setUser(user)
+    let profileData = null
     try {
-      const profileData = await authService.getProfile()
+      profileData = await authService.getProfile()
       setProfile(profileData)
     } catch (e) {
       // Profile might not exist yet
@@ -110,7 +111,7 @@ export function AuthProvider({ children }) {
       setUser(user)
       // Profile will be created by backend
     }
-    return { session, user, hasProfile: !!profileData }
+    return { session, user, hasProfile: false }
   }, [])
 
   const logout = useCallback(async () => {
