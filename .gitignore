@@ -1,2 +1,6 @@
 backend/.env
 frontend/.env
+backend/.env.example
+backend/.env.production
+frontend/.env.example
+frontend/.env.production.example
