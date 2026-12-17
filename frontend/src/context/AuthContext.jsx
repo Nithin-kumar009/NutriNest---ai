@@ -93,7 +93,7 @@ export function AuthProvider({ children }) {
     } catch (e) {
       // Profile might not exist yet
     }
-    return { session, user }
+    return { session, user, hasProfile: !!profileData }
   }, [])
 
   const register = useCallback(async (email, password, fullName) => {
@@ -110,7 +110,7 @@ export function AuthProvider({ children }) {
       setUser(user)
       // Profile will be created by backend
     }
-    return { session, user }
+    return { session, user, hasProfile: !!profileData }
   }, [])
 
   const logout = useCallback(async () => {

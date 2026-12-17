@@ -84,7 +84,7 @@ export default function Register() {
 
       // Update profile with additional details
       // This will be handled by the backend trigger or we can call the update profile endpoint
-      navigate('/dashboard')
+      navigate('/profile')
     } catch (err) {
       setGeneralError(err.message || 'Registration failed. Please try again.')
     } finally {

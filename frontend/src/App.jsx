@@ -15,13 +15,22 @@ import { useAuth } from './context/AuthContext'
 
 // Protected route using Supabase auth context
 function ProtectedRoute({ children }) {
-  const { isAuthenticated, loading } = useAuth()
+  const { isAuthenticated, loading, profile } = useAuth()
 
   if (loading) {
     return <div className="loading">Loading...</div>
   }
 
-  return isAuthenticated ? children : <Navigate to="/login" replace />
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />
+  }
+
+  // Redirect to profile if profile doesn't exist (incomplete onboarding)
+  if (!profile && !window.location.pathname.includes('/profile')) {
+    return <Navigate to="/profile" replace />
+  }
+
+  return children
 }
 
 export default function App() {
