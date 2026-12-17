@@ -30,8 +30,9 @@ export default function Login() {
 
     setLoading(true)
     try {
-      await login(email, password)
-      navigate('/profile')
+      const result = await login(email, password)
+      // Redirect based on whether profile exists
+      navigate(result.hasProfile ? '/dashboard' : '/profile')
     } catch (err) {
       setGeneralError(err.message || 'Login failed. Please try again.')
     } finally {
