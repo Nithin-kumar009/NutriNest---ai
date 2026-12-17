@@ -4,6 +4,7 @@ import { Input, Select, Textarea, CheckboxGroup } from '../components/FormFields
 import Card from '../components/Card'
 import { useAuth } from '../context/AuthContext'
 import { profileService } from '../services/supabase'
+import { useNavigate } from 'react-router-dom'
 import './Profile.css'
 
 const activityLevels = [
@@ -57,6 +58,7 @@ const commonAllergies = [
 
 export default function Profile() {
   const { user, profile: authProfile, updateProfile, loading: authLoading } = useAuth()
+  const navigate = useNavigate()
   const [form, setForm] = useState({
     fullName: '',
     age: '',
@@ -164,6 +166,8 @@ export default function Profile() {
       }
       await updateProfile(updates)
       setSaved(true)
+      // Redirect to dashboard after successful save
+      setTimeout(() => navigate('/dashboard'), 1500)
     } catch (err) {
       alert('Failed to save. Please try again.')
     } finally {
