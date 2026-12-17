@@ -1,0 +1,104 @@
+/* AuthPages.css — shared styles for Login & Register */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  background: var(--color-bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-7) var(--space-6);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.auth-logo {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+.auth-logo span { color: var(--color-accent); }
+
+.auth-title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.auth-subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+  font-size: 0.9rem;
+}
+.alert--error {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: var(--color-error);
+}
+
+.auth-form { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.form-row { display: flex; flex-direction: column; gap: var(--space-4); }
+.form-row.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+.checkbox-wrapper input { width: 18px; height: 18px; accent-color: var(--color-primary); }
+
+.forgot-link {
+  font-size: 0.9rem;
+  color: var(--color-primary);
+}
+.forgot-link:hover { text-decoration: underline; }
+
+.btn--full { width: 100%; }
+
+.auth-footer {
+  margin: var(--space-5) 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+.auth-footer a { font-weight: 500; }
+
+/* Mobile */
+@media (max-width: 480px) {
+  .form-row.two-col { grid-template-columns: 1fr; }
+  .auth-card { padding: var(--space-5) var(--space-4); }
+}

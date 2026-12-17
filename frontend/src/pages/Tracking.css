@@ -1,0 +1,321 @@
+/* Tracking.css — meal tracking page styles */
+
+.tracking-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Daily summary */
+.daily-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.summary-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.summary-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.summary-unit {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.summary-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.summary-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--color-border-light);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.summary-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+
+.summary-percent {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  min-width: 40px;
+  text-align: right;
+}
+
+.summary-target {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+/* Add food section */
+.add-food-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.subsection-title {
+  margin: 0 0 var(--space-3);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.search-row { margin-bottom: var(--space-3); }
+
+.meal-type-selector { margin-bottom: var(--space-3); }
+
+.food-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.food-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3);
+  background: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.food-result:hover {
+  border-color: var(--color-primary);
+  background: var(--color-bg);
+}
+
+.food-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.food-info strong { font-size: 0.9rem; color: var(--color-text); }
+.food-info span { font-size: 0.75rem; color: var(--color-text-muted); }
+
+.add-btn {
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.8rem;
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.add-btn:hover { background: var(--color-primary-dark); }
+
+.searching {
+  text-align: center;
+  padding: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.search-error {
+  color: var(--color-error);
+  font-size: 0.85rem;
+  margin: var(--space-2) 0;
+}
+
+.no-results {
+  text-align: center;
+  padding: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.usda-badge {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 6px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+}
+
+/* Custom food form */
+.custom-form {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.form-row.four-col {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+/* Logged meals */
+.logged-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.meal-log-card { overflow: hidden; }
+
+.logged-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.logged-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+.logged-item:last-child { border-bottom: none; }
+
+.logged-food {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.logged-food strong {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logged-food span { font-size: 0.8rem; color: var(--color-text-muted); }
+
+.logged-macros {
+  display: flex;
+  gap: var(--space-3);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn-icon:hover {
+  background: #FEF2F2;
+  color: var(--color-error);
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+}
+
+/* Weekly mock */
+.weekly-mock {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2);
+}
+
+.weekly-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.weekly-day span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.weekly-day strong {
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .form-row.four-col { grid-template-columns: repeat(2, 1fr); }
+  .logged-macros { gap: var(--space-2); font-size: 0.7rem; }
+  .weekly-mock { grid-template-columns: repeat(7, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .form-row.four-col { grid-template-columns: 1fr; }
+  .weekly-mock { grid-template-columns: repeat(4, 1fr); }
+}
