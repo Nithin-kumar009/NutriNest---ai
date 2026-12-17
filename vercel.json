@@ -7,10 +7,5 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
-  ],
-  "env": {
-    "VITE_API_URL": "@nutrinest-api-url",
-    "VITE_SUPABASE_URL": "@nutrinest-supabase-url",
-    "VITE_SUPABASE_ANON_KEY": "@nutrinest-supabase-anon-key"
-  }
+  ]
 }
