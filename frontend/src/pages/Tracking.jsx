@@ -91,10 +91,19 @@ export default function Tracking() {
       mealType: selectedMealType,
       date: new Date().toISOString().split('T')[0],
       fdc_id: food.fdc_id,
+      completed: false, // Track completion status
     }
     setLoggedMeals((prev) => [...prev, entry])
     setSearchQuery('')
     setUsdaResults([])
+  }
+
+  const toggleComplete = (id) => {
+    setLoggedMeals((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, completed: !item.completed } : item
+      )
+    )
   }
 
   const addCustomFood = (e) => {
@@ -106,6 +115,7 @@ export default function Tracking() {
       protein: parseFloat(customFood.protein) || 0,
       carbs: parseFloat(customFood.carbs) || 0,
       fat: parseFloat(customFood.fat) || 0,
+      completed: false,
     }
     addFood({ ...food, description: food.name, nutrients: [] })
     setCustomFood({ name: '', portion: '', calories: '', protein: '', carbs: '', fat: '' })
@@ -298,7 +308,15 @@ export default function Tracking() {
               <Card key={meal.value} title={`${meal.label} (${mealTotals.calories} kcal)`} className="meal-log-card">
                 <ul className="logged-list">
                   {meals.map((item) => (
-                    <li key={item.id} className="logged-item">
+                    <li key={item.id} className={`logged-item ${item.completed ? 'completed' : ''}`}>
+                      <div className="logged-checkbox">
+                        <input
+                          type="checkbox"
+                          checked={item.completed}
+                          onChange={() => toggleComplete(item.id)}
+                          aria-label={`Mark ${item.name} as complete`}
+                        />
+                      </div>
                       <div className="logged-food">
                         <strong>{item.name}</strong>
                         <span>{item.portion}</span>

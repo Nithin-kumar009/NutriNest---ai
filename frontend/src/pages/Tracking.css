@@ -217,8 +217,17 @@
   gap: var(--space-3);
   padding: var(--space-3) 0;
   border-bottom: 1px solid var(--color-border-light);
+  transition: opacity 0.2s ease, background 0.2s ease;
 }
 .logged-item:last-child { border-bottom: none; }
+.logged-item.completed {
+  opacity: 0.6;
+  background: var(--color-bg);
+}
+.logged-item.completed .logged-food strong {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
 
 .logged-food {
   display: flex;
@@ -237,6 +246,17 @@
 }
 
 .logged-food span { font-size: 0.8rem; color: var(--color-text-muted); }
+
+.logged-checkbox {
+  flex-shrink: 0;
+}
+
+.logged-checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
 
 .logged-macros {
   display: flex;
