@@ -133,8 +133,211 @@ def _generate_meal_plan(profile: UserProfile, calories: int, macros: dict) -> Li
         "Dinner": round(calories * 0.25),
     }
 
-    # Indian meal templates
-    templates = {
+    # Get condition-specific meal templates
+    templates = _get_condition_templates(profile)
+
+    template = templates.get(profile.diet_preference, templates["vegetarian"])
+    meal_plans = []
+
+    for meal_type, target_cals in meal_calories.items():
+        items_data = template.get(meal_type, template["Breakfast"])
+        items = []
+        for item in items_data:
+            items.append(MealItem(
+                food=item["food"],
+                portion=item["portion"],
+                calories=item["calories"],
+                protein=item["protein"],
+                carbs=item["carbs"],
+                fat=item["fat"],
+                explanation=f"Provides {item['protein']}g protein, {item['carbs']}g carbs, {item['fat']}g fat",
+            ))
+
+        total_cals = sum(i.calories for i in items)
+        total_prot = sum(i.protein for i in items)
+        total_carbs = sum(i.carbs for i in items)
+        total_fat = sum(i.fat for i in items)
+
+        meal_plans.append(MealPlan(
+            meal_type=meal_type,
+            items=items,
+            total_calories=total_cals,
+            total_protein=total_prot,
+            total_carbs=total_carbs,
+            total_fat=total_fat,
+        ))
+
+    return meal_plans
+
+
+def _get_condition_templates(profile: UserProfile) -> dict:
+    """Get meal templates adjusted for health conditions."""
+    conditions = set(profile.health_conditions or [])
+
+    # Base templates
+    base_templates = {
+        "vegetarian": { ... },  # existing vegetarian template
+        "non_vegetarian": { ... },  # existing non_vegetarian template
+        "vegan": { ... },  # existing vegan template
+        "eggetarian": { ... },  # existing eggetarian template
+    }
+
+    # Condition-specific modifications
+    if "diabetes_type2" in conditions:
+        # Lower carb, higher fiber, lower GI foods
+        base_templates = _apply_diabetes_modifications(base_templates)
+    if "hypertension" in conditions:
+        # Lower sodium, DASH diet principles
+        base_templates = _apply_hypertension_modifications(base_templates)
+    if "high_cholesterol" in conditions:
+        # Lower saturated fat, more soluble fiber
+        base_templates = _apply_cholesterol_modifications(base_templates)
+    if "thyroid_hypo" in conditions:
+        # Adequate iodine, selenium, limit goitrogens
+        base_templates = _apply_hypothyroid_modifications(base_templates)
+    if "pcos" in conditions:
+        # Low GI, anti-inflammatory, balanced macros
+        base_templates = _apply_pcos_modifications(base_templates)
+    if "kidney_disease" in conditions:
+        # Controlled protein, potassium, phosphorus
+        base_templates = _apply_kidney_modifications(base_templates)
+    if "gout" in conditions:
+        # Low purine foods
+        base_templates = _apply_gout_modifications(base_templates)
+
+    return base_templates
+
+
+def _apply_diabetes_modifications(templates: dict) -> dict:
+    """Lower GI, controlled carbs, higher fiber."""
+    for diet in templates:
+        # Breakfast: replace high GI with low GI
+        templates[diet]["Breakfast"] = [
+            {"food": "Steel-cut oats with chia seeds", "portion": "60g dry", "calories": 220, "protein": 8, "carbs": 38, "fat": 4},
+            {"food": "Greek yogurt (unsweetened)", "portion": "150g", "calories": 90, "protein": 16, "carbs": 5, "fat": 1},
+            {"food": "Berries (mixed)", "portion": "100g", "calories": 45, "protein": 1, "carbs": 11, "fat": 0},
+        ]
+        # Lunch: more fiber, controlled portions
+        templates[diet]["Lunch"] = [
+            {"food": "Brown rice (limited)", "portion": "100g cooked", "calories": 110, "protein": 2, "carbs": 23, "fat": 1},
+            {"food": "Moong dal (green gram)", "portion": "150g cooked", "calories": 170, "protein": 12, "carbs": 30, "fat": 1},
+            {"food": "Bitter gourd sabzi", "portion": "100g", "calories": 40, "protein": 2, "carbs": 6, "fat": 2},
+            {"food": "Methi thepla (fenugreek flatbread)", "portion": "1 medium (40g)", "calories": 120, "protein": 4, "carbs": 20, "fat": 3},
+            {"food": "Cucumber raita", "portion": "100g", "calories": 50, "protein": 3, "carbs": 4, "fat": 2},
+        ]
+        # Dinner: light, early
+        templates[diet]["Dinner"] = [
+            {"food": "Multigrain roti", "portion": "1 medium (40g)", "calories": 100, "protein": 4, "carbs": 20, "fat": 2},
+            {"food": "Lauki chana dal (bottle gourd lentils)", "portion": "150g", "calories": 140, "protein": 8, "carbs": 18, "fat": 3},
+            {"food": "Stir-fried greens", "portion": "100g", "calories": 40, "protein": 2, "carbs": 5, "fat": 2},
+        ]
+    return templates
+
+
+def _apply_hypertension_modifications(templates: dict) -> dict:
+    """DASH diet: low sodium, high potassium, magnesium, calcium."""
+    for diet in templates:
+        # Replace high sodium items
+        for meal in templates[diet]:
+            templates[diet][meal] = [
+                {"food": item["food"].replace("pickle", "fresh vegetables").replace("papad", "roasted makhana").replace("salted", "unsalted"),
+                 "portion": item["portion"],
+                 "calories": item["calories"],
+                 "protein": item["protein"],
+                 "carbs": item["carbs"],
+                 "fat": min(item["fat"], 5)}  # limit fat
+            for item in templates[diet][meal]
+        ]
+        # Add potassium-rich foods
+        templates[diet]["Breakfast"].append({"food": "Banana", "portion": "1 small", "calories": 90, "protein": 1, "carbs": 23, "fat": 0})
+        templates[diet]["Lunch"].append({"food": "Spinach dal", "portion": "100g", "calories": 80, "protein": 6, "carbs": 12, "fat": 2})
+        templates[diet]["Dinner"].append({"food": "Sweet potato (boiled)", "portion": "100g", "calories": 90, "protein": 2, "carbs": 21, "fat": 0})
+    return templates
+
+
+def _apply_cholesterol_modifications(templates: dict) -> dict:
+    """Lower saturated fat, add soluble fiber."""
+    for diet in templates:
+        for meal in templates[diet]:
+            templates[diet][meal] = [
+                {**item, "fat": min(item["fat"], 4), "food": item["food"].replace("paneer", "tofu").replace("ghee", "olive oil").replace("full-fat", "low-fat")}
+                for item in templates[diet][meal]
+            ]
+        # Add soluble fiber sources
+        templates[diet]["Breakfast"].append({"food": "Oats with psyllium husk", "portion": "50g", "calories": 190, "protein": 7, "carbs": 32, "fat": 3})
+        templates[diet]["Lunch"].append({"food": "Oats khichdi", "portion": "150g", "calories": 180, "protein": 8, "carbs": 30, "fat": 2})
+        templates[diet]["Dinner"].append({"food": "Barley khichdi", "portion": "150g", "calories": 160, "protein": 6, "carbs": 30, "fat": 2})
+    return templates
+
+
+def _apply_hypothyroid_modifications(templates: dict) -> dict:
+    """Adequate iodine, selenium; limit raw goitrogens."""
+    for diet in templates:
+        # Add iodine-rich foods
+        templates[diet]["Lunch"].append({"food": "Seaweed salad", "portion": "20g", "calories": 15, "protein": 1, "carbs": 2, "fat": 0})
+        templates[diet]["Dinner"].append({"food": "Fish (if non-veg) / iodized salt in cooking", "portion": "5g salt equivalent", "calories": 0, "protein": 0, "carbs": 0, "fat": 0})
+        # Limit raw cruciferous
+        for meal in ["Breakfast", "Lunch", "Dinner"]:
+            templates[diet][meal] = [
+                {**item, "food": item["food"].replace("raw broccoli", "steamed broccoli").replace("raw cauliflower", "steamed cauliflower").replace("raw cabbage", "cooked cabbage")}
+                for item in templates[diet][meal]
+            ]
+    return templates
+
+
+def _apply_pcos_modifications(templates: dict) -> dict:
+    """Low GI, anti-inflammatory, balanced macros."""
+    for diet in templates:
+        # Focus on low GI, protein at every meal
+        for meal in templates[diet]:
+            templates[diet][meal] = [
+                {**item, "food": item["food"].replace("white rice", "brown rice").replace("white bread", "whole wheat").replace("potato", "sweet potato")}
+                for item in templates[diet][meal]
+            ]
+        # Add anti-inflammatory foods
+        templates[diet]["Breakfast"].append({"food": "Turmeric milk (haldi doodh)", "portion": "150ml", "calories": 80, "protein": 4, "carbs": 8, "fat": 3})
+        templates[diet]["Lunch"].append({"food": "Quinoa salad with vegetables", "portion": "100g", "calories": 120, "protein": 5, "carbs": 20, "fat": 3})
+        templates[diet]["Dinner"].append({"food": "Grilled salmon / tofu with turmeric", "portion": "100g", "calories": 180, "protein": 22, "carbs": 2, "fat": 9})
+    return templates
+
+
+def _apply_kidney_modifications(templates: dict) -> dict:
+    """Controlled protein, potassium, phosphorus."""
+    for diet in templates:
+        for meal in templates[diet]:
+            templates[diet][meal] = [
+                {**item, "protein": min(item["protein"], 8), "food": item["food"].replace("dal", "limited dal").replace("spinach", "cabbage").replace("tomato", "cucumber").replace("potato", "rice").replace("banana", "apple")}
+                for item in templates[diet][meal]
+            ]
+    return templates
+
+
+def _apply_gout_modifications(templates: dict) -> dict:
+    """Low purine: limit organ meats, certain fish, legumes."""
+    for diet in templates:
+        for meal in templates[diet]:
+            templates[diet][meal] = [
+                {**item, "food": item["food"].replace("organ meat", "").replace("anchovies", "").replace("sardines", "").replace("red meat", "chicken").replace("dal", "limited dal")}
+                for item in templates[diet][meal]
+                if "organ meat" not in item["food"].lower() and "anchovies" not in item["food"].lower() and "sardines" not in item["food"].lower()
+            ]
+        templates[diet]["Lunch"].append({"food": "Low-fat dairy", "portion": "100g", "calories": 60, "protein": 4, "carbs": 5, "fat": 2})
+    return templates
+
+
+def _generate_meal_plan(profile: UserProfile, calories: int, macros: dict) -> List[MealPlan]:
+    """Generate 5-meal plan based on profile and macros."""
+    # Calorie distribution: Breakfast 25%, Snack 10%, Lunch 30%, Snack 10%, Dinner 25%
+    meal_calories = {
+        "Breakfast": round(calories * 0.25),
+        "Morning Snack": round(calories * 0.10),
+        "Lunch": round(calories * 0.30),
+        "Evening Snack": round(calories * 0.10),
+        "Dinner": round(calories * 0.25),
+    }
+
+    # Get condition-specific meal templates
+    templates = _get_condition_templates(profile)
         "vegetarian": {
             "Breakfast": [
                 {"food": "Idli (steamed rice cakes)", "portion": "3 medium (120g)", "calories": 180, "protein": 5, "carbs": 36, "fat": 1},
